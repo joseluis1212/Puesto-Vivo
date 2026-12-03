@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader", ui-serif, Georgia, serif;
+  --color-bg: #efe8dc;
+  --color-surface: #f7f3ea;
+  --color-ink: #1c1915;
+  --color-muted: #6b645b;
+  --color-line: #d4cbbd;
+  --color-accent: #9a3412;
+  --color-accent-ink: #fff7ed;
+  --color-ok: #3f6212;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  html, body { height: 100%; }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) { cursor: pointer; }
+  @media print {
+    body { background: white; }
+    .no-print { display: none !important; }
+    .print-sheet { box-shadow: none !important; border-color: #111 !important; }
+  }
+}
